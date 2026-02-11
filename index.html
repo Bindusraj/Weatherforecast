@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Weather<span class="highlight">Forecast</span></h1>
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <input type="text" id="city-search" placeholder="Search for a city..." autocomplete="off">
+                    <button id="search-btn" aria-label="Search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                    <ul id="search-results" class="search-results hidden"></ul>
+                </div>
+                <button id="unit-toggle" class="unit-toggle" aria-label="Toggle Temperature Unit">
+                    <span class="unit celsius active">°C</span>
+                    <span class="unit fahrenheit">°F</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="weather-content hidden">
+            <section class="current-weather">
+                <div class="weather-card glass">
+                    <div class="weather-header">
+                        <div class="location-info">
+                            <h2 id="city-name">--</h2>
+                            <p id="current-date">--</p>
+                        </div>
+                        <div class="weather-icon-large" id="current-icon"></div>
+                    </div>
+                    <div class="weather-body">
+                        <div class="temp-container">
+                            <span id="current-temp" class="temp-large">--</span>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <p id="weather-desc" class="weather-desc">--</p>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="label">Wind</span>
+                            <span class="value" id="wind-speed">-- km/h</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Humidity</span>
+                            <span class="value" id="humidity">--%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forecast-section">
+                <h3>5-Day Forecast</h3>
+                <div class="forecast-grid" id="forecast-grid">
+                    <!-- Forecast items will be injected here -->
+                </div>
+            </section>
+        </main>
+
+        <div id="loader" class="loader-container hidden">
+            <div class="spinner"></div>
+        </div>
+
+        <div id="error-message" class="error-toast hidden">
+            <p id="error-text">Something went wrong</p>
+            <button id="close-error">×</button>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
